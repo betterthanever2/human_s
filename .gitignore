@@ -1,0 +1,8 @@
+.DS_Store
+.synto/chroma/
+.synto/state.db
+.synto/compare/
+.synto/pipeline.lock
+.synto/exports/
+.obsidian/workspace.json
+*.log

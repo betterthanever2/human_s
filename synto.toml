@@ -1,0 +1,43 @@
+[providers.default]
+name = "ollama"
+url = "http://localhost:11434"
+timeout = 600.0
+
+[models.fast]
+model = "gemma4:e4b"
+provider = "default"
+ctx = 16384
+
+[models.heavy]
+model = "qwen2.5:14b"
+provider = "default"
+ctx = 32768
+
+[pipeline]
+auto_approve = false
+auto_commit = true
+auto_maintain = false
+watch_debounce = 3.0
+max_concepts_per_source = 8
+ingest_parallel = false   # true = parallel chunks
+article_max_tokens = 16384 # soft cap on generated tokens per article; auto-reduced to fit context
+concept_draft_soft_cap = 2400 # concept-driven compile only; set to "article_max_tokens" to disable extra capping (no effect on --legacy)
+# inline_source_citations = false  # Experimental: add inline source links
+# source_citation_style = "legend-only"  # legend-only | inline-wikilink
+# draft_media = "reference"  # reference | embed | omit
+graph_quality_checks = true
+# language = "en"  # ISO 639-1 output language; autodetects from notes if unset
+#
+# Per-source-type ingest overrides. Long-form types already default to a higher
+# concept-extraction ceiling (textbook 25, paper 15); everything else uses the
+# global max_concepts_per_source above. Set a block below only to change those.
+# Quality-based reduction (medium -> 4, low -> 2) still applies within the
+# ceiling, so the value only lifts the high-quality cap. Editing this only
+# affects newly-ingested sources; run `synto ingest --force` to re-apply it to
+# sources already ingested.
+#
+# [pipeline.source_overrides.textbook]
+# max_concepts_per_source = 25  # built-in default: 25
+#
+# [pipeline.source_overrides.paper]
+# max_concepts_per_source = 15  # built-in default: 15
